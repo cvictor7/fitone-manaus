@@ -51,6 +51,8 @@ const CONFIG = {
 
 // Plano sugerido no "Qual plano combina com você?" (planos.html). Se mudar preço no planos.html, mude aqui também.
 CONFIG.quiz = {
+  hy: { nome: "Só Híbrido", inclui: "Treino Híbrido (força, resistência e condicionamento) com acompanhamento dos coaches. Aulas na terça, na quinta e no domingo.",
+    per: { mensal: ["R$ 220 por mês", "3 aulas por semana, validade de 30 dias"], trimestral: ["3x R$ 200", "total R$ 600"], pass4: ["R$ 100 por mês", "Híbrido Pass 4: 4 acessos no mês para distribuir entre terça, quinta e domingo. Não acumulam para o mês seguinte"] } },
   musc: { nome: "Musculação", inclui: "Musculação até 7x por semana, com ficha individual e acompanhamento do professor.",
     per: { mensal: ["R$ 170 por mês", ""], trimestral: ["3x R$ 145", "total R$ 435"], semestral: ["6x R$ 135", "total R$ 810"] } },
   mh: { nome: "Musculação + Híbrido", inclui: "Musculação até 7x por semana e treino Híbrido até 3x por semana.",

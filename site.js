@@ -203,6 +203,7 @@
   const url = msg => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
   const steps = [
     { k: 'foco', t: 'O que você quer treinar?', o: [
+      ['hy', 'Só aula de Híbrido', 'Força, resistência e condicionamento em turma'],
       ['musc', 'Musculação', 'No meu ritmo, com ficha individual'],
       ['mh', 'Musculação e aula de Híbrido', 'Ficha individual e força com cardio em aula'],
       ['hc', 'Só aulas: Híbrido e Cross', 'Treino em turma, com o professor guiando'],
@@ -212,7 +213,8 @@
       ['mensal', 'Mensal', 'Pra começar sem compromisso longo'],
       ['trimestral', '3 meses', 'Mensalidade menor que a do mensal'],
       ['semestral', '6 meses', 'A menor mensalidade da maioria dos planos'],
-      ['anual', '12 meses', 'Plano anual do Gold'] ] },
+      ['anual', '12 meses', 'Plano anual do Gold'],
+      ['pass4', 'Híbrido Pass 4', '4 aulas no mês, você escolhe os dias'] ] },
     { k: 'obj', t: 'Qual é o seu objetivo?', o: [
       ['emagrecer', 'Emagrecer', ''],
       ['ganhar massa muscular', 'Ganhar massa muscular', ''],
@@ -234,7 +236,7 @@
     box.append(prog, el('p', 'q-n', `Pergunta ${i + 1} de ${steps.length}`), el('h3', 'q-t', s.t));
     const wrap = el('div', 'q-opts');
     s.o.forEach(([v, label, sub]) => {
-      if (s.k === 'per' && v === 'anual' && ans.foco !== 'gold') return;
+      if (s.k === 'per' && ((v === 'anual' && ans.foco !== 'gold') || (v === 'pass4' && ans.foco !== 'hy') || (ans.foco === 'hy' && (v === 'semestral' || v === 'anual')))) return;
       const b = el('button', 'q-opt'); b.type = 'button';
       b.append(el('span', '', label)); if (sub) b.append(el('small', '', sub));
       b.addEventListener('click', () => { ans[s.k] = v; i++; render(); focusTop(); });
@@ -253,14 +255,14 @@
       detalhe = 'Crianças de 6 a 12 anos, terça e quinta, às 17h e 18h, com treino hybrid.';
       msg = 'Oi! Vim pelo site da Fit One e queria saber como matricular meu filho no Kids.'; alvo = '#plan-kids';
     } else {
-      const p = Q[ans.foco]; const per = p.per[ans.per] || p.per.semestral;
-      const nomePer = p.per[ans.per] ? ans.per : 'semestral';
+      const p = Q[ans.foco]; const alt = p.per.semestral ? 'semestral' : 'trimestral'; const per = p.per[ans.per] || p.per[alt];
+      const nomePer = p.per[ans.per] ? (ans.per === 'pass4' ? 'Híbrido Pass 4' : ans.per) : alt;
       titulo = p.nome; linha = per[0]; detalhe = per[1] ? `${per[1]}. ${p.inclui}` : p.inclui;
       msg = `Oi! Vim pelo site da Fit One e quero o plano ${p.nome}, ${nomePer}.` + (ans.obj ? ` Meu objetivo é ${ans.obj}.` : '') + ' Pode me ajudar a começar?';
       alvo = '#plan-' + ans.foco;
     }
     card.append(el('p', 'q-k', 'O plano que mais combina com você'), el('h3', 'q-rt', titulo), el('p', 'q-price', linha), el('p', 'q-d', detalhe));
-    if (ans.foco !== 'kids' && !Q[ans.foco].per[ans.per]) card.append(el('p', 'q-note', 'Esse plano não tem a opção que você escolheu. Mostrei a de 6 meses.'));
+    if (ans.foco !== 'kids' && !Q[ans.foco].per[ans.per]) card.append(el('p', 'q-note', 'Esse plano não tem a opção que você escolheu. Mostrei a mais próxima.'));
     const act = el('div', 'q-act');
     const w = el('a', 'btn wa-link'); w.href = url(msg); w.target = '_blank'; w.rel = 'noopener';
     w.dataset.umamiEvent = 'whatsapp_click'; w.dataset.umamiEventLocal = 'quiz-plano';
