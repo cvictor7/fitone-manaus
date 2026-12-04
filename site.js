@@ -182,7 +182,17 @@
   const vids = [...document.querySelectorAll('video[data-src]')];
   if (!vids.length) return;
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
-  const carrega = v => { if (!v.src && v.dataset.src) { v.src = v.dataset.src; v.load(); } };
+  const cel = matchMedia('(max-width:760px)').matches;
+  const carrega = v => {
+    if (v.src || !v.dataset.src) return;
+    v.src = (cel && v.dataset.srcM) || v.dataset.src;
+    if (v.dataset.start) {
+      const ini = () => { try { v.currentTime = +v.dataset.start; } catch (e) {} };
+      v.addEventListener('loadedmetadata', ini, {once: true});
+      v.addEventListener('playing', () => { if (v.currentTime < +v.dataset.start - 1) ini(); }, {once: true});
+    }
+    v.load();
+  };
   const toca = v => { carrega(v); const p = v.play(); if (p && p.catch) p.catch(() => {}); };
   if (calmo || !('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver(es => es.forEach(e => {
