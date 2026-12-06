@@ -100,8 +100,7 @@
     return hojeStr >= de && hojeStr <= e.data;
   }).map(e => ({
     titulo: e.titulo || (e.abre == null ? 'Feriado' : 'Horário especial'), cor: e.cor,
-    texto: (e.abre == null ? 'Dia ' + fmtDia(e.data) + (e.motivo || e.nome ? ', ' + (e.motivo || e.nome) : '') + ': a academia estará fechada. Voltamos no dia seguinte.' : fmtDia(e.data) + (e.motivo || e.nome ? ', ' + (e.motivo || e.nome) : '') + ': funcionamos das ' + e.abre + 'h às ' + e.fecha + 'h.' + (e.aulas ? ' ' + e.aulas : '')),
-    curto: e.abre == null ? fmtDia(e.data) + (e.nome ? ', ' + e.nome : '') + ': academia fechada' : fmtDia(e.data) + (e.nome ? ', ' + e.nome : '') + ': ' + e.abre + 'h às ' + e.fecha + 'h'
+    texto: (e.abre == null ? 'Dia ' + fmtDia(e.data) + (e.motivo || e.nome ? ', ' + (e.motivo || e.nome) : '') + ': a academia estará fechada. Voltamos no dia seguinte.' : fmtDia(e.data) + (e.motivo || e.nome ? ', ' + (e.motivo || e.nome) : '') + ': funcionamos das ' + e.abre + 'h às ' + e.fecha + 'h.' + (e.aulas ? ' ' + e.aulas : ''))
   }));
   const ativos = [...doConfig, ...doDia];
   const caixa = $('avisos');
@@ -109,16 +108,8 @@
     ativos.forEach(a => {
       const av = el('div', 'av' + (a.cor ? ' ' + a.cor : '')), w = el('div', 'wrap'), p = el('p');
       if (a.titulo) p.append(el('b', '', a.titulo + '.'));
-      // no celular o aviso cabe numa linha só: mostra "curto" e abre o texto inteiro no toque
       p.append(el('span', 'l', a.texto || ''));
       w.append(p);
-      if (a.curto) {
-        p.append(el('span', 'c', a.curto));
-        const bt = el('button', 'mais', '+'); bt.type = 'button';
-        bt.setAttribute('aria-label', 'Ver o aviso completo'); bt.setAttribute('aria-expanded', 'false');
-        bt.addEventListener('click', () => { const on = av.classList.toggle('aberto'); bt.textContent = on ? '−' : '+'; bt.setAttribute('aria-expanded', on); });
-        w.append(bt);
-      } else av.classList.add('sem-curto');
       av.append(w); caixa.append(av);
     });
     caixa.hidden = false;

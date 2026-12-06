@@ -208,22 +208,7 @@ html{scroll-padding-top:72px}
 .av + .av{border-top:1px solid rgba(0,0,0,.18)}
 .av.rosa{background:#C2185B;color:#fff}
 .av.amarelo{background:#FFD400;color:#000}
-.av .c,.av .mais{display:none}
-@media (max-width:760px){
-  .av:not(.sem-curto) .wrap{display:flex;align-items:center;gap:10px;padding-block:9px}
-  .av:not(.sem-curto) p{flex:1;min-width:0;font-size:.86rem;white-space:nowrap}
-  .av:not(.sem-curto) .l{display:none}
-  .av:not(.sem-curto) .c{display:inline}
-  .av:not(.sem-curto) .mais{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;border:2px solid currentColor;background:transparent;color:inherit;font:800 1.1rem/1 var(--body);cursor:pointer;padding:0}
-  .av.aberto .wrap{align-items:flex-start}
-  .av.aberto p{white-space:normal;font-size:.95rem}
-  .av.aberto .l{display:inline}
-  .av.aberto .c{display:none}
-}
-@media (max-width:380px){
-  .av:not(.sem-curto) p{font-size:.78rem}
-  .av.aberto p{font-size:.9rem}
-}
+@media (max-width:760px){.av .wrap{padding-block:10px}.av p{font-size:.92rem}}
 .avisos p{font-weight:600;line-height:1.35;text-wrap:balance}
 .avisos b{font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin-right:6px}
 /* planos */
