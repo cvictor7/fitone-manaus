@@ -1,0 +1,32 @@
+/* Tema de Natal (prévia). Tudo só vale com html.xm; o botão liga e desliga. */
+:root{--xm-red:#D4202C;--xm-green:#13904a;--xm-gold:#FFC83D}
+.xm-snow{display:none;position:fixed;left:0;top:0;width:100%;height:100%;z-index:25;pointer-events:none}
+.xm .xm-snow{display:block}
+
+/* luzes de Natal penduradas no cabeçalho */
+.xm-lights{display:none;position:absolute;left:0;right:0;top:100%;height:44px;pointer-events:none;overflow:hidden;z-index:31}
+.xm .xm-lights{display:block}
+.xm-lights svg{display:block;width:100%;height:100%}
+.xm-lights .w{fill:none;stroke:#1b1b1b;stroke-width:2}
+.xm-lights .b{animation:xmt 1.8s ease-in-out infinite alternate;filter:drop-shadow(0 0 5px currentColor)}
+.xm-lights .b:nth-of-type(3n+1){animation-delay:-.6s}.xm-lights .b:nth-of-type(3n+2){animation-delay:-1.2s}
+@keyframes xmt{from{opacity:.35}to{opacity:1}}
+
+/* gorro no logo */
+.logo{position:relative}
+.xm-hat{display:none;position:absolute;left:-9px;top:-17px;width:40px;height:34px;transform:rotate(-14deg);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.xm .xm-hat{display:block}
+
+/* detalhes de cor */
+.xm .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 8% 105%,rgba(212,32,44,.42),transparent 70%),radial-gradient(50% 50% at 100% 0%,rgba(19,144,74,.28),transparent 70%)}
+.xm .final::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 60% at 92% 100%,rgba(212,32,44,.4),transparent 70%),radial-gradient(50% 50% at 0% 0%,rgba(19,144,74,.3),transparent 70%)}
+.xm .pilares{border-block:7px solid transparent;border-image:repeating-linear-gradient(135deg,var(--xm-red) 0 14px,#fff 14px 28px) 7}
+.xm .btn-ghost:hover{background:var(--xm-red);color:#fff;box-shadow:inset 0 0 0 2px var(--xm-red)}
+.xm footer{border-top:7px solid transparent;border-image:repeating-linear-gradient(135deg,var(--xm-red) 0 14px,#fff 14px 28px) 7}
+.xm-tag{display:none;align-items:center;gap:10px;margin:0 0 18px;padding:8px 14px;border-radius:99px;background:rgba(212,32,44,.92);color:#fff;font:700 .85rem/1 var(--body);letter-spacing:.04em;text-transform:uppercase;width:fit-content}
+.xm .xm-tag{display:inline-flex}
+.xm-tag i{width:8px;height:8px;border-radius:50%;background:var(--xm-gold);box-shadow:0 0 8px var(--xm-gold);animation:xmt 1.2s ease-in-out infinite alternate}
+.xm-foot{display:none;color:var(--xm-gold);font-weight:700}
+.xm .xm-foot{display:inline}
+
+@media (max-width:760px){.xm-lights{height:34px}.xm-hat{left:-7px;top:-14px;width:34px;height:29px}}
