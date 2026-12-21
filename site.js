@@ -105,14 +105,34 @@
   const ativos = [...doConfig, ...doDia];
   const caixa = $('avisos');
   if (ativos.length && caixa) {
+    // cartão de aviso: abre sozinho, fecha no X, lembra que foi fechado (até o aviso mudar)
+    const hash = str => { let h = 0; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+    const chave = 'fo-aviso-' + hash(JSON.stringify(ativos));
+    const lido = () => { try { return localStorage.getItem(chave) === '1'; } catch (e) { return false; } };
+    const marca = () => { try { localStorage.setItem(chave, '1'); } catch (e) {} };
+    const card = el('div', 'avc'), x = el('button', 'avc-x'), btn = el('button', 'avc-btn');
+    card.setAttribute('role', 'region'); card.setAttribute('aria-label', 'Avisos');
+    x.type = 'button'; x.setAttribute('aria-label', 'Fechar aviso'); x.textContent = '×';
+    btn.type = 'button'; btn.append(el('i'), el('span', '', ativos.length > 1 ? `Avisos (${ativos.length})` : 'Aviso'));
+    const corpo = el('div', 'avc-body');
     ativos.forEach(a => {
-      const av = el('div', 'av' + (a.cor ? ' ' + a.cor : '')), w = el('div', 'wrap'), p = el('p');
-      if (a.titulo) p.append(el('b', '', a.titulo + '.'));
-      p.append(el('span', 'l', a.texto || ''));
-      w.append(p);
-      av.append(w); caixa.append(av);
+      const it = el('article', 'avi' + (a.cor ? ' ' + a.cor : ''));
+      if (a.titulo) it.append(el('h2', 'avi-t', a.titulo));
+      if (a.itens && a.itens.length) {
+        const ul = el('ul', 'avi-l');
+        a.itens.forEach(([dia, sub, txt]) => { const li = el('li'); const d = el('div', 'avi-d'); d.append(el('b', '', dia), el('small', '', sub)); li.append(d, el('span', 'avi-x', txt)); ul.append(li); });
+        it.append(ul);
+        if (a.rodape) it.append(el('p', 'avi-f', a.rodape));
+      } else it.append(el('p', 'avi-p', a.texto || ''));
+      corpo.append(it);
     });
+    card.append(x, corpo); caixa.append(card, btn);
+    const abre = () => { caixa.classList.add('on'); caixa.classList.remove('off'); };
+    const fecha = () => { caixa.classList.remove('on'); caixa.classList.add('off'); marca(); };
+    x.addEventListener('click', fecha); btn.addEventListener('click', abre);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && caixa.classList.contains('on')) fecha(); });
     caixa.hidden = false;
+    if (lido()) caixa.classList.add('off'); else setTimeout(abre, 900);
   }
 
   // grade de aulas: tabela no computador, abas por dia no celular.

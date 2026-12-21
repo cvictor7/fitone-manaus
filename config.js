@@ -14,11 +14,19 @@ const CONFIG = {
 
   // Avisos: faixas no topo do site. Cada aviso some sozinho depois da data "ate" (formato AAAA-MM-DD, vale até o fim desse dia).
   // "de" é opcional (só aparece a partir dessa data). "cor" é opcional: "rosa" ou "amarelo" (sem cor = verde).
-  // "curto" (opcional) é a versão de uma linha que aparece no celular; o toque no "+" abre o texto inteiro.
+  // O aviso aparece num cartão no canto da tela: abre sozinho, fecha no X e fica um botão "Aviso" pra reabrir.
+  // Texto corrido: texto:"...". Lista por dia: itens:[["23/12","Quarta","o que acontece"], ...] e rodape:"frase final" (opcional).
   // Lista vazia = nada aparece. Para mais de um aviso, separe por vírgula.
   // Exemplo: {titulo:"Aulão Setembro Amarelo", texto:"Sábado, 20/09, às 7h15.", cor:"amarelo", de:"2026-09-15", ate:"2026-09-20"}
   avisos: [
-    {titulo: "Semana de Natal", de: "2026-12-21", ate: "2026-12-25", texto: "23/12 (quarta): horário normal, com o Treino Especial Árvore de Natal, aula de Cross em todas as turmas (5h30, 6h30, 7h30, 8h30, 16h, 17h, 18h, 19h e 20h). 24/12 (quinta, véspera): das 6h às 14h, com o Aulão de Natal, Treino Híbrido às 7h15. 25/12 (sexta): academia fechada. 26 e 27/12: voltamos com a programação normal. Nos dias 23 e 24, venha com a temática de Natal!"}
+    {titulo: "Semana de Natal", de: "2026-12-21", ate: "2026-12-25",
+      itens: [
+        ["23/12", "Quarta", "Horário normal. Treino Especial Árvore de Natal: aula de Cross em todas as turmas (5h30, 6h30, 7h30, 8h30, 16h, 17h, 18h, 19h e 20h)."],
+        ["24/12", "Quinta, véspera", "Das 6h às 14h. Aulão de Natal, Treino Híbrido às 7h15."],
+        ["25/12", "Sexta, Natal", "Academia fechada."],
+        ["26 e 27/12", "Sábado e domingo", "Voltamos com a programação normal."]
+      ],
+      rodape: "Nos dias 23 e 24, venha com a temática de Natal!"}
   ],
 
   // Black Friday: o anúncio com as ofertas (início e página Planos) aparece de "de" até "ate" (inclusive).
