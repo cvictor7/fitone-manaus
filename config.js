@@ -17,7 +17,9 @@ const CONFIG = {
   // "curto" (opcional) é a versão de uma linha que aparece no celular; o toque no "+" abre o texto inteiro.
   // Lista vazia = nada aparece. Para mais de um aviso, separe por vírgula.
   // Exemplo: {titulo:"Aulão Setembro Amarelo", texto:"Sábado, 20/09, às 7h15.", cor:"amarelo", de:"2026-09-15", ate:"2026-09-20"}
-  avisos: [],
+  avisos: [
+    {titulo: "Semana de Natal", de: "2026-12-21", ate: "2026-12-25", texto: "23/12 (quarta): horário normal, com o Treino Especial Árvore de Natal, aula de Cross em todas as turmas (5h30, 6h30, 7h30, 8h30, 16h, 17h, 18h, 19h e 20h). 24/12 (quinta, véspera): das 6h às 14h, com o Aulão de Natal, Treino Híbrido às 7h15. 25/12 (sexta): academia fechada. 26 e 27/12: voltamos com a programação normal. Nos dias 23 e 24, venha com a temática de Natal!"}
+  ],
 
   // Black Friday: o anúncio com as ofertas (início e página Planos) aparece de "de" até "ate" (inclusive).
   // Para encerrar antes ou prorrogar, mude só a data "ate". Para apagar de vez, deixe blackFriday: null.
@@ -30,7 +32,9 @@ const CONFIG = {
   excecoes: [
     {data: "2026-11-02", nome: "Finados", motivo: "feriado de Finados", abre: null, fecha: null},
     {data: "2026-11-20", titulo: "Feriado", nome: "Consciência Negra", motivo: "feriado de Consciência Negra", abre: 6, fecha: 18, aulas: "Aulas de Cross às 6h30, 7h30, 16h e 17h."},
-    {data: "2026-12-08", titulo: "Feriado", nome: "Nossa Senhora da Conceição", motivo: "feriado de Nossa Senhora da Conceição, padroeira do Amazonas", abre: 6, fecha: 18, aulas: "Treino Híbrido às 6h30, 7h30, 16h e 17h."}
+    {data: "2026-12-08", titulo: "Feriado", nome: "Nossa Senhora da Conceição", motivo: "feriado de Nossa Senhora da Conceição, padroeira do Amazonas", abre: 6, fecha: 18, aulas: "Treino Híbrido às 6h30, 7h30, 16h e 17h."},
+    {data: "2026-12-24", titulo: "Véspera de Natal", nome: "Véspera de Natal", motivo: "véspera de Natal", abre: 6, fecha: 14, aulas: "Aulão de Natal, Treino Híbrido às 7h15.", avisoDe: "2099-01-01"},
+    {data: "2026-12-25", titulo: "Natal", nome: "Natal", motivo: "Natal", abre: null, fecha: null, avisoDe: "2099-01-01"}
   ],
 
   // Grade de aulas: chave = dia da semana (0 domingo ... 6 sábado), valor = lista de [horário, aula]
