@@ -1,8 +1,8 @@
 (() => {
   const root = document.documentElement, $ = s => document.querySelector(s);
-  // Natal automático: de 01/12 a 06/01 (?natal=1 força, ?natal=0 desliga, para testar)
+  // Natal automático: de 01/12 a 25/12 (?natal=1 força, ?natal=0 desliga, para testar)
   const q = new URLSearchParams(location.search).get('natal'), hoje = new Date(), mes = hoje.getMonth() + 1;
-  const ativo = q === '1' || (q !== '0' && (mes === 12 || (mes === 1 && hoje.getDate() <= 6)));
+  const ativo = q === '1' || (q !== '0' && (mes === 12 && hoje.getDate() <= 25));
   if (!ativo) return;
   const rm = matchMedia('(prefers-reduced-motion:reduce)').matches, mob = innerWidth < 761;
   root.classList.add('xm');

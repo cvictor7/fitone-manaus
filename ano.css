@@ -1,0 +1,26 @@
+/* Tema Ano Novo (prévia). Só vale com html.ny; o botão liga e desliga. */
+:root{--ny-gold:#F5C451;--ny-gold2:#FFE9A8}
+.ny-fw{display:none;position:fixed;left:0;top:0;width:100%;height:100%;z-index:25;pointer-events:none}
+.ny .ny-fw{display:block}
+
+/* brilho dourado sob o cabeçalho */
+.ny header{border-bottom-color:transparent}
+.ny header::after{content:"";position:absolute;left:0;right:0;top:100%;height:3px;background:linear-gradient(90deg,transparent,var(--ny-gold),#fff,var(--ny-gold),transparent) 0 0/200% 100%;animation:nysh 3.2s linear infinite;box-shadow:0 0 18px rgba(245,196,81,.55)}
+@keyframes nysh{to{background-position:-200% 0}}
+
+/* etiqueta e contagem regressiva no topo */
+.ny-tag{display:none;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 18px}
+.ny .ny-tag{display:flex}
+.ny-tag span{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border-radius:99px;background:linear-gradient(100deg,#b8860b,var(--ny-gold) 45%,var(--ny-gold2) 55%,var(--ny-gold));background-size:200% 100%;animation:nysh 4s linear infinite;color:#1a1200;font:800 .85rem/1 var(--body);letter-spacing:.06em;text-transform:uppercase}
+.ny-tag span i{width:8px;height:8px;border-radius:50%;background:#1a1200}
+.ny-tag b{display:inline-block;padding:8px 13px;border-radius:99px;border:1px solid rgba(245,196,81,.7);background:rgba(0,0,0,.55);color:var(--ny-gold2);font:700 .85rem/1 var(--body);font-variant-numeric:tabular-nums;letter-spacing:.03em}
+
+/* detalhes de cor */
+.ny .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 55% at 6% 105%,rgba(245,196,81,.36),transparent 70%),radial-gradient(45% 45% at 100% 0%,rgba(112,224,0,.22),transparent 70%)}
+.ny .pilares{border-block:6px solid transparent;border-image:repeating-linear-gradient(135deg,var(--ny-gold) 0 14px,#0b0b0b 14px 28px) 6}
+.ny footer{border-top:6px solid transparent;border-image:repeating-linear-gradient(135deg,var(--ny-gold) 0 14px,#0b0b0b 14px 28px) 6}
+.ny .btn-ghost:hover{background:var(--ny-gold);color:#1a1200;box-shadow:inset 0 0 0 2px var(--ny-gold)}
+.ny .final::after{content:var(--ny-ano,"2027");position:absolute;right:-1vw;bottom:-5vw;z-index:-1;pointer-events:none;font:900 clamp(170px,31vw,470px)/1 var(--display);color:transparent;-webkit-text-stroke:2px rgba(245,196,81,.4);letter-spacing:.01em}
+.ny-foot{display:none;color:var(--ny-gold);font-weight:700}
+.ny .ny-foot{display:inline}
+@media (max-width:760px){.ny .final::after{bottom:auto;top:12px;right:-4vw;font-size:46vw}}
