@@ -19,14 +19,17 @@ const CONFIG = {
   // Lista vazia = nada aparece. Para mais de um aviso, separe por vírgula.
   // Exemplo: {titulo:"Aulão Setembro Amarelo", texto:"Sábado, 20/09, às 7h15.", cor:"amarelo", de:"2026-09-15", ate:"2026-09-20"}
   avisos: [
-    {titulo: "Semana de Natal", de: "2026-12-21", ate: "2026-12-25",
-      itens: [
-        ["23/12", "Quarta", "Horário normal. Treino Especial Árvore de Natal: aula de Cross em todas as turmas (5h30, 6h30, 7h30, 8h30, 16h, 17h, 18h, 19h e 20h)."],
-        ["24/12", "Quinta, véspera", "Das 6h às 14h. Aulão de Natal, Treino Híbrido às 7h15."],
-        ["25/12", "Sexta, Natal", "Academia fechada."],
-        ["26 e 27/12", "Sábado e domingo", "Voltamos com a programação normal."]
-      ],
-      rodape: "Nos dias 23 e 24, venha com a temática de Natal!"}
+    // MODELO PRONTO — Ano Novo. Quando a academia postar os horários:
+    // 1) preencha os textos, 2) apague as barras "//" do bloco, 3) publique.
+    // {titulo: "Ano Novo", de: "2026-12-29", ate: "2027-01-02",
+    //   itens: [
+    //     ["31/12", "Quinta", "HORÁRIO AQUI"],
+    //     ["01/01", "Sexta", "HORÁRIO AQUI"]
+    //   ],
+    //   rodape: "Feliz 2027! Bons treinos."},
+    //
+    // Se for só horário especial, preencha também em "excecoes" (31/12 e 01/01)
+    // para o status "Aberto/Fechado" do site acompanhar.
   ],
 
   // Black Friday: o anúncio com as ofertas (início e página Planos) aparece de "de" até "ate" (inclusive).

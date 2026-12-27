@@ -24,3 +24,29 @@
 .ny-foot{display:none;color:var(--ny-gold);font-weight:700}
 .ny .ny-foot{display:inline}
 @media (max-width:760px){.ny .final::after{bottom:auto;top:12px;right:-4vw;font-size:46vw}}
+
+/* guirlanda dourada, chapéu de festa, confete */
+.ny-garland{display:none;position:absolute;left:0;right:0;top:100%;margin-top:3px;height:60px;pointer-events:none;overflow:hidden;z-index:31}
+.ny .ny-garland{display:block}
+.ny-garland svg{display:block;width:100%;height:100%}
+.ny-garland .w{fill:none;stroke:#8a6a1c;stroke-width:1.5}
+.ny-garland .o{transform-box:fill-box;transform-origin:50% 0;animation:nysw 3.4s ease-in-out infinite alternate;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+@keyframes nysw{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.logo{position:relative}
+.ny-hat{display:none;position:absolute;left:50px;top:-14px;width:19px;height:23px;transform:rotate(14deg);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
+.ny .ny-hat{display:block}
+.ny-conf{display:none;position:fixed;left:0;top:0;width:100%;height:100%;z-index:24;pointer-events:none}
+.ny .ny-conf{display:block}
+.ny-flash{position:fixed;inset:0;z-index:80;background:#fff;opacity:0;pointer-events:none}
+.ny-flash.go{animation:nyfl 1.6s ease-out}
+@keyframes nyfl{0%{opacity:.4}100%{opacity:0}}
+@media (max-width:760px){.ny-garland{height:56px}}
+@media (prefers-reduced-motion:reduce){.ny-garland .o{animation:none}.ny-flash.go{animation:none}}
+
+/* aviso em dourado no tema de Ano Novo */
+.ny .avc{border-color:rgba(245,196,81,.75)}
+.ny .avi-t{background:linear-gradient(100deg,#b8860b,var(--ny-gold) 45%,var(--ny-gold2) 55%,var(--ny-gold));color:#1a1200}
+.ny .avi-d b{color:var(--ny-gold)}
+.ny .avi-f{background:rgba(245,196,81,.16)}
+.ny .avc-btn{border-color:rgba(245,196,81,.75)}
+.ny .avc-btn i{background:var(--ny-gold)}
