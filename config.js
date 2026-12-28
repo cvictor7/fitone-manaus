@@ -19,17 +19,13 @@ const CONFIG = {
   // Lista vazia = nada aparece. Para mais de um aviso, separe por vírgula.
   // Exemplo: {titulo:"Aulão Setembro Amarelo", texto:"Sábado, 20/09, às 7h15.", cor:"amarelo", de:"2026-09-15", ate:"2026-09-20"}
   avisos: [
-    // MODELO PRONTO — Ano Novo. Quando a academia postar os horários:
-    // 1) preencha os textos, 2) apague as barras "//" do bloco, 3) publique.
-    // {titulo: "Ano Novo", de: "2026-12-29", ate: "2027-01-02",
-    //   itens: [
-    //     ["31/12", "Quinta", "HORÁRIO AQUI"],
-    //     ["01/01", "Sexta", "HORÁRIO AQUI"]
-    //   ],
-    //   rodape: "Feliz 2027! Bons treinos."},
-    //
-    // Se for só horário especial, preencha também em "excecoes" (31/12 e 01/01)
-    // para o status "Aberto/Fechado" do site acompanhar.
+    {titulo: "Horário de fim de ano", de: "2026-12-28", ate: "2027-01-03",
+      itens: [
+        ["31/12", "Quinta", "Das 6h às 14h. Treino Híbrido às 7h15 e 10h."],
+        ["01/01", "Sexta", "Academia fechada. Feriado da Confraternização Universal."],
+        ["02/01 e 03/01", "Sáb e Dom", "Funcionamento em horário normal."]
+      ],
+      rodape: "Boas Festas!"}
   ],
 
   // Black Friday: o anúncio com as ofertas (início e página Planos) aparece de "de" até "ate" (inclusive).
@@ -45,7 +41,9 @@ const CONFIG = {
     {data: "2026-11-20", titulo: "Feriado", nome: "Consciência Negra", motivo: "feriado de Consciência Negra", abre: 6, fecha: 18, aulas: "Aulas de Cross às 6h30, 7h30, 16h e 17h."},
     {data: "2026-12-08", titulo: "Feriado", nome: "Nossa Senhora da Conceição", motivo: "feriado de Nossa Senhora da Conceição, padroeira do Amazonas", abre: 6, fecha: 18, aulas: "Treino Híbrido às 6h30, 7h30, 16h e 17h."},
     {data: "2026-12-24", titulo: "Véspera de Natal", nome: "Véspera de Natal", motivo: "véspera de Natal", abre: 6, fecha: 14, aulas: "Aulão de Natal, Treino Híbrido às 7h15.", avisoDe: "2099-01-01"},
-    {data: "2026-12-25", titulo: "Natal", nome: "Natal", motivo: "Natal", abre: null, fecha: null, avisoDe: "2099-01-01"}
+    {data: "2026-12-25", titulo: "Natal", nome: "Natal", motivo: "Natal", abre: null, fecha: null, avisoDe: "2099-01-01"},
+    {data: "2026-12-31", titulo: "Réveillon", nome: "Réveillon", motivo: "véspera de Ano Novo", abre: 6, fecha: 14, aulas: "Treino Híbrido às 7h15 e 10h.", avisoDe: "2099-01-01"},
+    {data: "2027-01-01", titulo: "Ano Novo", nome: "Confraternização Universal", motivo: "feriado da Confraternização Universal", abre: null, fecha: null, avisoDe: "2099-01-01"}
   ],
 
   // Grade de aulas: chave = dia da semana (0 domingo ... 6 sábado), valor = lista de [horário, aula]
